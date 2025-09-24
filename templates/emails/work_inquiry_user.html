@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Work Inquiry Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .credentials {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <h2>Hello {{ name }},</h2>
+
+        <p>Thank you for reaching out regarding <strong>{{ service }}</strong>.</p>
+        <p>We have received your work inquiry and our team will contact you soon.</p>
+
+        {% if password %}
+        <p>We have also created an account for you. Please use the following credentials to log in:</p>
+        <div class="credentials">
+            <p><strong>Email:</strong> {{ email }}</p>
+            <p><strong>Password:</strong> {{ password }}</p>
+        </div>
+        <p><em>For security reasons, please log in and change your password immediately after your first login.</em></p>
+        {% else %}
+        <p>You already have an account with us. Please log in using your existing credentials.</p>
+        {% endif %}
+
+        <p>We look forward to assisting you further.</p>
+
+        <div class="footer">
+            Regards,<br>
+            {{ settings.SMTP_FROM_NAME }}
+        </div>
+    </div>
+</body>
+
+</html>

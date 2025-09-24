@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        .credentials-box {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .credential-item {
+            margin: 10px 0;
+        }
+        .credential-label {
+            font-weight: bold;
+        }
+        .credential-value {
+            font-family: monospace;
+            background-color: #ffffff;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 15px 0;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Account Credentials</h2>
+        
+        <p>Hello <strong>{{ full_name }}</strong>,</p>
+        
+        <p>Your account has been created successfully. Here are your login credentials:</p>
+        
+        <div class="credentials-box">
+            <div class="credential-item">
+                <span class="credential-label">Email:</span> 
+                <span class="credential-value">{{ user_email }}</span>
+            </div>
+            <div class="credential-item">
+                <span class="credential-label">Password:</span> 
+                <span class="credential-value">{{ user_password }}</span>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong>Important:</strong> Please change your password after your first login.
+        </div>
+        
+        <p>Regards,<br><strong>{{ settings.SMTP_FROM_NAME }}</strong></p>
+    </div>
+</body>
+</html>

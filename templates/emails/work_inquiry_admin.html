@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>New Work Inquiry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .email-container {
+            max-width: 650px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        h2 {
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f3f4f6;
+            width: 30%;
+            color: #111827;
+        }
+
+        td {
+            background-color: #ffffff;
+            color: #374151;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <h2>📩 New Work Inquiry Received</h2>
+
+        <p>A new work inquiry has been submitted. Here are the details:</p>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <td>{{ name }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ email }}</td>
+            </tr>
+            <tr>
+                <th>Mobile</th>
+                <td>{{ mobile }}</td>
+            </tr>
+            <tr>
+                <th>Company Name</th>
+                <td>{{ company_name }}</td>
+            </tr>
+            <tr>
+                <th>Designation</th>
+                <td>{{ designation }}</td>
+            </tr>
+            <tr>
+                <th>Service</th>
+                <td>{{ service }}</td>
+            </tr>
+            <tr>
+                <th>Country</th>
+                <td>{{ country }}</td>
+            </tr>
+            <tr>
+                <th>State</th>
+                <td>{{ state }}</td>
+            </tr>
+            <tr>
+                <th>District</th>
+                <td>{{ district }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ address }}</td>
+            </tr>
+            <tr>
+                <th>Message</th>
+                <td>{{ message|default:"N/A" }}</td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            This is an automated notification from {{ settings.SMTP_FROM_NAME }}.
+        </div>
+    </div>
+</body>
+
+</html>

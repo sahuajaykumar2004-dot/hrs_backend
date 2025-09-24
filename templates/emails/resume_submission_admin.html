@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        p {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>New Resume Submission</h2>
+        <p><b>Name:</b> {{ full_name }}</p>
+        <p><b>Email:</b> {{ email }}</p>
+        <p><b>Phone:</b> {{ phone }}</p>
+        <p><b>Applied For:</b> {{ job_position }}</p>
+    </div>
+</body>
+
+</html>
